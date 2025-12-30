@@ -1,109 +1,93 @@
-# 🚀 FastAPI Role-Based Chat Application with Admin & Analytics
+    # FastAPI Role-Based Chat
 
-This is a **FastAPI-based web application** featuring user authentication (signup/login), JWT-based session handling, WebSocket chat rooms, admin panel integration, and real-time analytics. Built using FastAPI, SQLAlchemy, Jinja2, and WebSockets.
+    A role-aware real-time chat application built with FastAPI, SQLAlchemy, Jinja2, and WebSockets.
 
----
+    ## Features
 
-## 📸 Preview
+    - User registration and login
+    - JWT bearer authentication and secure HTTP-only web sessions
+    - Role-based authorization for admin operations
+    - Persistent chat rooms and message history
+    - Real-time WebSocket broadcasting
+    - Admin-only analytics and CSV export
+    - SQLite for local development and PostgreSQL support for production
 
-### 🔐 Login Page
-![Login Screenshot](static/images/login.png)
+    ## Requirements
 
-### 🏠 signup Page
-![Index Screenshot](static/images/signup.png)
+    - Python 3.11+
+    - PostgreSQL for production deployments
 
-### 📊 Dashboard Page
-![Dashboard Screenshot](static/images/dashboard.png)
+    ## Local setup
 
+    ```bash
+    git clone https://github.com/abhishekk1004/chatapp.git
+    cd chatapp
+    python3 -m venv .venv
+    source .venv/bin/activate
+    python -m pip install --upgrade pip
+    pip install -r requirements.txt
+    cp .env.example .env
+    uvicorn main:app --reload
+    ```
 
----
+    Open <http://127.0.0.1:8000>.
 
-## 🧩 Features
+    ## Configuration
 
-- 🧑‍💻 User Signup/Login with Role (admin/user)
-- 🔐 Secure JWT-based authentication
-- 📡 Real-time chat via WebSockets
-- 📈 Analytics dashboard with FastAPI routing
-- 🛠 Admin panel integration
-- 📁 Jinja2 Templates + Static CSS/JS
+    | Variable | Description | Default |
+    | --- | --- | --- |
+    | `ENVIRONMENT` | Runtime environment | `development` |
+    | `DATABASE_URL` | SQLAlchemy database URL | `sqlite:///./chatapp.db` |
+    | `SECRET_KEY` | JWT signing secret | Development-only fallback |
+    | `ALGORITHM` | JWT algorithm | `HS256` |
+    | `ACCESS_TOKEN_EXPIRE_MINUTES` | Access-token lifetime | `60` |
 
----
+    Set `ENVIRONMENT=production` and `SECRET_KEY` explicitly outside local development.
 
-## ⚙️ Tech Stack
+    Example PostgreSQL URL:
 
-- [FastAPI](https://fastapi.tiangolo.com/)
-- [SQLAlchemy](https://www.sqlalchemy.org/)
-- [Jinja2](https://jinja.palletsprojects.com/)
-- [WebSockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)
-- postgresql
-- HTML5 + CSS3 + JS (Static)
+    ```text
+    postgresql://chatapp_user:password@localhost:5432/chatapp
+    ```
 
----
+    ## API overview
 
-## 🚀 Setup & Installation
+    | Method | Endpoint | Access |
+    | --- | --- | --- |
+    | `POST` | `/signup` | Public |
+    | `POST` | `/login` | Public |
+    | `GET` | `/health` | Public |
+    | `GET` | `/dashboard` | Authenticated |
+    | `POST` | `/rooms` | Authenticated |
+    | `WebSocket` | `/ws/{room_id}?token=...` | Authenticated |
+    | `GET` | `/analytics/*` | Admin |
+    | `GET` | `/export/messages` | Admin |
 
-### 1. Clone the repository
+    Interactive API documentation is available at `/docs` in development.
 
-```bash
-git clone https://github.com/abhishekk1004/chatapp.git
-cd internship
+    ## Tests
 
+    ```bash
+    pytest -q
+    ```
 
-2. Create and activate a virtual environment
-    bash
-        python -m venv venv
-        source venv/bin/activate  # Linux/macOS
-        venv\Scripts\activate     # Windows
+    ## Project structure
 
+    ```text
+    main.py
+    auth.py
+    database.py
+    dependencies.py
+    models.py
+    schemas.py
+    analytics.py
+    websocket.py
+    templates/
+    static/
+    utils/
+    tests/
+    ```
 
-3. Install dependencies
-        pip install -r requirements.txt
+    ## License
 
-
-4. Run the app
-        uvicorn main:app --reload
-
-
-
-📂 Directory Structure
-
-    ├── main.py
-    ├── models.py
-    ├── database.py
-    ├── schemas.py
-    ├── auth.py
-    ├── admin.py
-    ├── analytics.py
-    ├── templates/
-    │      ├── index.html
-    │      ├── login.html
-    │      └── dashboard.html
-    ├── static/
-    │   ├── css/
-    │   │   └── style.css
-    │   └── images/
-    │       └── dashboard-example.png
-    └── README.md
-
-
-
-🔐 Routes Summary
-    Method	Endpoint	Description
-    POST	/signup	User registration
-    POST	/login	User login & token gen
-    GET	/	Home/Index page
-    GET	/login	Login HTML page
-    GET	/dashboard	Protected dashboard
-    POST	/rooms	Create chat room
-    WebSocket	/ws/{room}	Join chat room
-
-📌 Admin Panel
-    FastAPI admin is integrated via setup_admin(app) function. Accessible only for users with admin roles.
-
-💬 License
-    This project is licensed under the MIT License. Free to use and modify.
-
-🧑‍💻 Author
-Made with ❤️ by Abhishek 
-
-    Let me know if you'd like me to generate actual image assets, CSS files, or change the tone (e.g., more casual or professional).
+    MIT
